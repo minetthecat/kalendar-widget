@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kalendář widget</string>
+    <string name="widget_label">Nejbližší události</string>
+    <string name="widget_title">NEJBLIŽŠÍ UDÁLOSTI</string>
+    <string name="widget_description">Zobrazí dvě nejbližší události z Kalendáře.</string>
+    <string name="widget_need_permission">Klepnutím povolíte přístup ke kalendáři</string>
+    <string name="widget_no_events">Žádné nadcházející události</string>
+    <string name="event_no_title">(bez názvu)</string>
+    <string name="main_grant_button">Povolit přístup ke kalendáři</string>
+    <string name="main_status_ok">Přístup ke kalendáři je povolený. Widget přidáte dlouhým podržením plochy → Widgety → „Kalendář widget“.</string>
+    <string name="main_status_missing">Widget potřebuje oprávnění ke čtení kalendáře. Pokud se dialog nezobrazí, povolte Kalendář v Nastavení → Aplikace → Kalendář widget → Oprávnění.</string>
+</resources>
