@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write         # nutné pro vystavení souborů v sekci Releases
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,7 +26,32 @@ jobs:
       - name: Sestavit ladicí APK
         run: gradle assembleDebug --no-daemon
 
+      - name: Připravit soubory ke stažení
+        run: |
+          mkdir dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/kalendar-widget.apk
+          (cd dist && zip kalendar-widget.zip kalendar-widget.apk)
+
+      # Varianta 1: ZIP v záložce Actions (vyžaduje přihlášení na GitHub, platí 90 dní)
       - uses: actions/upload-artifact@v4
         with:
           name: kalendar-widget-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: dist/kalendar-widget.apk
+
+      # Varianta 2: trvalý odkaz v sekci Releases (bez přihlášení), vždy poslední sestavení
+      - name: Přesunout značku latest na aktuální commit
+        run: |
+          git tag -f latest
+          git push -f origin latest
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Nejnovější sestavení
+          body: |
+            Automaticky sestaveno z posledního commitu na větvi main.
+            Stáhněte `kalendar-widget.apk` (rovnou k instalaci) nebo `kalendar-widget.zip` (APK zabalené do ZIPu).
+          files: |
+            dist/kalendar-widget.apk
+            dist/kalendar-widget.zip
+          make_latest: true
